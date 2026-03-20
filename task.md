@@ -1,0 +1,48 @@
+# Hostel Leave Management System - NIT Goa
+
+- [/] Project Initialization <!-- id: 0 -->
+    - [x] Initialize Next.js 14 project with TypeScript, Tailwind, ESLint <!-- id: 1 -->
+    - [x] Install dependencies (Shadcn UI, Prisma, NextAuth, scanner libs, zod) <!-- id: 2 -->
+    - [x] Setup folder structure <!-- id: 3 -->
+- [x] Database Setup <!-- id: 4 -->
+    - [x] Initialize Prisma <!-- id: 5 -->
+    - [x] Define Schema (Users, LeaveRequests, GateLogs, AuditLogs) <!-- id: 6 -->
+    - [x] Run migrations <!-- id: 7 -->
+- [x] Authentication & RBAC <!-- id: 8 -->
+    - [x] Configure NextAuth with Google Provider (@nitgoa.ac.in restriction) <!-- id: 9 -->
+    - [x] Implement Middleware for role-based protection <!-- id: 10 -->
+    - [x] Create User seeding script (Admin, Warden, Caretaker, Gate) <!-- id: 11 -->
+- [x] Core Logic Implementation <!-- id: 12 -->
+    - [x] API: Leave Request creation (validations) <!-- id: 13 -->
+    - [x] API: Approval workflow (Caretaker -> Warden) <!-- id: 14 -->
+    - [x] API: QR Code generation <!-- id: 15 -->
+    - [x] API: Gate functionality (Check-out/Check-in) <!-- id: 16 -->
+    - [x] API: Audit Logger <!-- id: 17 -->
+- [/] UI Implementation <!-- id: 18 -->
+    - [x] UI Implementation <!-- id: 18 -->
+    - [x] Layouts & Navigation (Role-specific) <!-- id: 19 -->
+    - [x] Student Dashboard (Apply, History, QR) <!-- id: 20 -->
+    - [x] Caretaker Dashboard (Pending approvals) <!-- id: 21 -->
+    - [x] Warden Dashboard (Approvals, Live Status, Stats) <!-- id: 22 -->
+    - [x] Gate Interface (QR Scanner, Status display) <!-- id: 23 -->
+- [x] Verification & Polish <!-- id: 24 -->
+    - [x] Test full workflow (Apply -> Approve -> Gate Scan) <!-- id: 25 -->
+    - [x] UI/UX Polish (Toast notifications, Loading states) <!-- id: 26 -->
+    - [x] Security checks (Audit logs, Access controls) <!-- id: 27 -->
+- [x] Landing Page Overhaul <!-- id: 28 -->
+    - [x] Install dependencies (framer-motion) <!-- id: 29 -->
+    - [x] Implement Hero & Navbar <!-- id: 30 -->
+    - [x] Implement Features & How It Works <!-- id: 31 -->
+    - [x] Implement Role Tabs & Footer <!-- id: 32 -->
+- [x] Dark Mode Implementation <!-- id: 33 -->
+    - [x] Create ThemeProvider & Toggle <!-- id: 34 -->
+    - [x] Update Layout & Landing Page Styles <!-- id: 35 -->
+    - [x] Implement Light Mode Default & Switch Toggle <!-- id: 36 -->
+    - [ ] Implement Moving 3D Background & Card Glow <!-- id: 37 -->
+- [x] Student Dashboard UI Modernization
+    - [x] Fix Invisible Header (text-gray-800)
+    - [x] Modern Card Styling (white, shadow, border)
+    - [x] Responsive Grid Layout
+    - [x] Status Pill Badges (Pending, Approved, Rejected)
+    - [x] Live Campus Indicator (On Campus with pulsing dot)
+    - [x] Soften Logout Button style (Ghost style)

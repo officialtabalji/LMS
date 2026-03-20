@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // TODO: Switch to "postgresql" for production
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(uuid())
+  name           String
+  email          String   @unique
+  rollNumber     String?  @map("roll_number")
+  block          String?
+  room           String?
+  role           String   @default("STUDENT") // ENUM: STUDENT, CARETAKER, WARDEN, GATE_SECURITY, ADMIN
+  parentContact  String?  @map("parent_contact")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  leaves         LeaveRequest[] @relation("StudentLeaves")
+  auditLogs      AuditLog[]
+  gateScans      GateLog[]
+}
+
+model LeaveRequest {
+  id              String   @id @default(uuid())
+  studentId       String   @map("student_id")
+  student         User     @relation("StudentLeaves", fields: [studentId], references: [id])
+  
+  fromDateTime    DateTime @map("from_datetime")
+  toDateTime      DateTime @map("to_datetime")
+  reason          String
+  parentContact   String?  @map("parent_contact") // Snapshot
+  documentUrl     String?  @map("document_url")
+  
+  caretakerStatus String   @default("PENDING") @map("caretaker_status") // PENDING, APPROVED, REJECTED
+  wardenStatus    String   @default("PENDING") @map("warden_status")    // PENDING, APPROVED, REJECTED
+  finalStatus     String   @default("PENDING") @map("final_status")     // PENDING, APPROVED, REJECTED, CANCELLED
+  
+  qrToken         String?  @unique @map("qr_token")
+  approvalLogs    String?  @map("approval_logs") // JSON stored as string for SQLite compatibility, or use Json if supported
+  
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  gateLogs        GateLog[]
+  auditLogs       AuditLog[]
+}
+
+model GateLog {
+  id              String   @id @default(uuid())
+  leaveId         String   @map("leave_id")
+  leave           LeaveRequest @relation(fields: [leaveId], references: [id])
+  
+  action          String   // CHECK_OUT, CHECK_IN
+  scannedByUserId String?  @map("scanned_by_user_id")
+  scannedBy       User?    @relation(fields: [scannedByUserId], references: [id])
+  
+  timestamp       DateTime @default(now())
+}
+
+model AuditLog {
+  id              String   @id @default(uuid())
+  action          String   // CREATE, UPDATE, APPROVE, REJECT, FORCE_EDIT
+  performedByUserId String? @map("performed_by_user_id")
+  performedBy     User?    @relation(fields: [performedByUserId], references: [id])
+  
+  role            String?
+  targetLeaveId   String?  @map("target_leave_id")
+  targetLeave     LeaveRequest? @relation(fields: [targetLeaveId], references: [id])
+  
+  timestamp       DateTime @default(now())
+  oldValue        String?  @map("old_value") // JSON
+  newValue        String?  @map("new_value") // JSON
+}

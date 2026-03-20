@@ -1,0 +1,14 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield Background -->
+  <path d="M100 10L170 40V90C170 145 100 190 100 190C100 190 30 145 30 90V40L100 10Z" fill="#1e293b" stroke="#fbbf24" stroke-width="4"/>
+  
+  <!-- Gear/Cog Representation -->
+  <path d="M100 45C108.284 45 115 51.7157 115 60C115 68.2843 108.284 75 100 75C91.7157 75 85 68.2843 85 60C85 51.7157 91.7157 45 100 45ZM100 35C86.1929 35 75 46.1929 75 60H65V70H75.819C77.4623 81.339 86.1929 90.5 98 92.2V110H80V120H98V130H102V120H120V110H102V92.2C113.807 90.5 122.538 81.339 124.181 70H135V60H125C125 46.1929 113.807 35 100 35Z" fill="#fbbf24"/>
+
+  <!-- Book/Lamp Area -->
+  <path d="M70 140H130V150H70V140Z" fill="#60a5fa"/>
+  <path d="M75 130L100 145L125 130" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Text -->
+  <text x="100" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#fbbf24" letter-spacing="2">NIT GOA</text>
+</svg>
