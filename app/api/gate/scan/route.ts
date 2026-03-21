@@ -1,6 +1,6 @@
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
-import { logAudit } from "@/lib/audit"
+
 import { NextResponse } from "next/server"
 
 export async function POST(req: Request) {
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
             message = "ALLOWED OUT (Re-entry)"
         }
 
-        const gateLog = await prisma.gateLog.create({
+        await prisma.gateLog.create({
             data: {
                 leaveId: leave.id,
                 action,
